@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data and run outputs (not distributed; see README)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+logs/
+outputs/*
+!outputs/.gitkeep
+
+# Model checkpoints (except the released champion artifact)
+*.pt
+!paper_results/**/*.pt
+
+# OS files
+.DS_Store
+Thumbs.db

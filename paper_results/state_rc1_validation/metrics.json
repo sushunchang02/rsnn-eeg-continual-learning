@@ -1,0 +1,52 @@
+{
+  "n_sr": 65,
+  "n_sn": 64,
+  "group_ablation": {
+    "sr": {
+      "d_auc": 0.21040888888888876,
+      "d_jsep": 0.2018690752725038
+    },
+    "sn": {
+      "d_auc": 0.30823888888888873,
+      "d_jsep": 0.2205138128977645
+    },
+    "random_mean_auc": 0.15117938888888874,
+    "random_std_auc": 0.15442008179237082,
+    "random_mean_jsep": 0.15022570318663103,
+    "random_std_jsep": 0.08299276755790046,
+    "sr_z": 0.38356086157289815,
+    "sr_p": 0.3,
+    "sn_z": 1.0170924478209098,
+    "sn_p": 0.225
+  },
+  "probe": {
+    "full_auc": 0.770431,
+    "sr_auc": 0.798589,
+    "sn_auc": 0.692922,
+    "random_mean": 0.7765055999999999,
+    "random_std": 0.027189421565932584,
+    "sr_z": 0.812205553334179,
+    "sr_p": 0.1
+  },
+  "linear_readout_exact": {
+    "base_auc": 0.8173,
+    "group_direct": {
+      "sr_d_auc": 0.0837,
+      "sr_z": 15.63,
+      "sr_p": 0.0,
+      "sr_percentile": 100.0,
+      "sn_d_auc": -0.0002,
+      "sn_z": -0.62,
+      "sn_p": 0.749,
+      "null_mean": 0.003,
+      "null_std": 0.0052,
+      "n_null": 1000
+    },
+    "neuron_direct": {
+      "sr_mean": 0.00014,
+      "sn_mean": -0.0,
+      "mw_p": 0.0778
+    },
+    "interpretation": "decision-level functional differentiation: S_r carries old-task output function (z=15.6 vs 1000-group null); S_n is free to reorganise. Full-network ablation masked by recurrent redundancy (distributed computation, concentrated readout)."
+  }
+}

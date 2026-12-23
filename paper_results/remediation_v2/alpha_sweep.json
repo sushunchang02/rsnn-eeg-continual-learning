@@ -1,0 +1,126 @@
+{
+ "alphas": [
+  {
+   "alpha": 0.1,
+   "threshold_Rbar": 225.5,
+   "n_selected": 27,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7798,
+   "d_auc": 0.0167,
+   "null_mean": 0.0003,
+   "null_std": 0.004,
+   "z": 4.08,
+   "p_emp": 0.0
+  },
+  {
+   "alpha": 0.15,
+   "threshold_Rbar": 209.0,
+   "n_selected": 42,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7735,
+   "d_auc": 0.023,
+   "null_mean": 0.0004,
+   "null_std": 0.0049,
+   "z": 4.66,
+   "p_emp": 0.0
+  },
+  {
+   "alpha": 0.2,
+   "threshold_Rbar": 200.5,
+   "n_selected": 53,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7766,
+   "d_auc": 0.0199,
+   "null_mean": 0.0003,
+   "null_std": 0.0054,
+   "z": 3.65,
+   "p_emp": 0.003
+  },
+  {
+   "alpha": 0.25,
+   "threshold_Rbar": 187.5,
+   "n_selected": 65,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7404,
+   "d_auc": 0.0561,
+   "null_mean": 0.0005,
+   "null_std": 0.0065,
+   "z": 8.63,
+   "p_emp": 0.0
+  },
+  {
+   "alpha": 0.3,
+   "threshold_Rbar": 177.75,
+   "n_selected": 77,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7399,
+   "d_auc": 0.0567,
+   "null_mean": 0.0001,
+   "null_std": 0.0071,
+   "z": 7.99,
+   "p_emp": 0.0
+  },
+  {
+   "alpha": 0.35,
+   "threshold_Rbar": 163.5,
+   "n_selected": 91,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7442,
+   "d_auc": 0.0523,
+   "null_mean": -0.0001,
+   "null_std": 0.0074,
+   "z": 7.07,
+   "p_emp": 0.0
+  },
+  {
+   "alpha": 0.4,
+   "threshold_Rbar": 154.0,
+   "n_selected": 103,
+   "auc_full": 0.7965,
+   "auc_ablated": 0.7424,
+   "d_auc": 0.0541,
+   "null_mean": 0.0004,
+   "null_std": 0.0087,
+   "z": 6.14,
+   "p_emp": 0.0
+  }
+ ],
+ "elbow": {
+  "method": "max-gap on sorted Rbar (restricted k in [8,200])",
+  "k_star": 150,
+  "alpha_star": 0.5859,
+  "n_selected": 150,
+  "d_auc": 0.0488,
+  "z": 2.87,
+  "p_emp": 0.027,
+  "top_gaps": [
+   {
+    "k": 150,
+    "gap": 5.5
+   },
+   {
+    "k": 13,
+    "gap": 5.0
+   },
+   {
+    "k": 81,
+    "gap": 4.5
+   },
+   {
+    "k": 130,
+    "gap": 4.5
+   },
+   {
+    "k": 34,
+    "gap": 4.5
+   }
+  ]
+ },
+ "meta": {
+  "H": 256,
+  "auc_full": 0.7965,
+  "n_null": 1000,
+  "probe": "logistic regression (StandardScaler, 3-fold CV, seed 0)",
+  "features": "champion hidden states on D_ref (2000 windows, seed 100)"
+ }
+}

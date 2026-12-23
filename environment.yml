@@ -1,0 +1,17 @@
+name: eeg-rsnn-cl
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - mne
+  - matplotlib
+  - seaborn
+  - tqdm
+  - pip
+  - pip:
+      - torch --index-url https://download.pytorch.org/whl/cu126

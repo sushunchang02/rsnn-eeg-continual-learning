@@ -1,0 +1,59 @@
+# 项目默认配置
+# 研究内容1阶段：CHB-MIT 癫痫检测 RSNN 基线
+
+project:
+  name: rsnn-state-synapse
+  seed: 42
+
+data:
+  dataset: chbmit
+  raw_dir: data/raw/chb-mit   # CHB-MIT root; see README "Data preparation"
+  processed_dir: data/processed/chb-mit
+  target_sfreq: 256          # 重采样频率
+  bandpass: [0.5, 40.0]      # 带通滤波 Hz（脉冲编码前可选）
+  window_sec: 2.0            # 分窗长度（秒）
+  window_stride_sec: 1.0     # 分窗步长（秒）
+  # 癫痫检测常用：发作前/后各扩一段时间，先按纯窗标注，后续可扩展
+
+encoding:
+  type: latency                # 脉冲编码方式: latency / rate / delta
+  n_time_bins: 40              # 每个窗的时间步数 T
+  normalize: zscore            # 逐通道标准化
+
+model:
+  type: rsnn                   # 离散时间递归脉冲神经网络（本子公式21-22）
+  n_in: auto                   # = 通道数 × 每通道特征，按数据自动确定
+  n_hidden: 256
+  n_out: 2                     # 二分类：发作/非发作
+  dt: 1.0
+  tau_mem: 20.0                # 膜时间常数 ms（lambda = exp(-dt/tau_mem)）
+  tau_syn: 10.0
+  threshold: 1.0
+  reset: subtract              # reset 方式: subtract / zero
+  surrogate:
+    type: fast_sigmoid         # 代理梯度
+    slope: 25.0
+  readout: mean_over_time      # 读出: mean_over_time / last / max_over_time
+  dropout: 0.0
+
+train:
+  epochs: 30
+  batch_size: 32
+  lr: 0.001
+  optimizer: adam
+  weight_decay: 0.0
+  grad_clip: 5.0
+  loss: ce                     # 交叉熵
+  scheduler:
+    type: cosine
+    min_lr: 0.00001
+  early_stop_patience: 10
+  num_workers: 0
+
+state:
+  record: true                 # 训练/推理时记录内部状态 Ht（膜电位、脉冲、递归变量）
+  record_layers: [hidden]
+
+log:
+  dir: logs
+  interval: 50

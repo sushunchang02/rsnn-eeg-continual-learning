@@ -1,0 +1,155 @@
+{
+ "n_rows": 180,
+ "pre_registered_harm_label": "dL_adam > +0.005 (primary); dL_sgd > +0.005 (secondary)",
+ "harm_counts": {
+  "dL_adam": 69,
+  "dL_sgd": 0
+ },
+ "labels": {
+  "dL_adam": {
+   "n_harmful": 69,
+   "signals": {
+    "C_sgd": {
+     "AUC": 0.09635722679200939,
+     "CI95": [
+      0.057,
+      0.1434
+     ]
+    },
+    "C_adam": {
+     "AUC": 0.1682334508421465,
+     "CI95": [
+      0.111,
+      0.2298
+     ]
+    },
+    "dmu_r_sgd": {
+     "AUC": 0.09635722679200939,
+     "CI95": [
+      0.0572,
+      0.1434
+     ]
+    },
+    "dmu_n_sgd": {
+     "AUC": 0.23364669016842926,
+     "CI95": [
+      0.168,
+      0.3048
+     ]
+    },
+    "dmu_r_adam": {
+     "AUC": 0.1682334508421465,
+     "CI95": [
+      0.111,
+      0.2298
+     ]
+    },
+    "dmu_n_adam": {
+     "AUC": 0.7354093223658441,
+     "CI95": [
+      0.6608,
+      0.8051
+     ]
+    },
+    "delta_margin": {
+     "AUC": 0.5398877138007573,
+     "CI95": [
+      0.4543,
+      0.6263
+     ]
+    },
+    "s_dir": {
+     "AUC": 0.9947773860817339,
+     "CI95": [
+      0.9859,
+      1.0
+     ]
+    }
+   }
+  },
+  "dL_sgd": {
+   "n_harmful": 0,
+   "signals": {
+    "C_sgd": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "C_adam": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "dmu_r_sgd": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "dmu_n_sgd": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "dmu_r_adam": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "dmu_n_adam": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "delta_margin": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    },
+    "s_dir": {
+     "AUC": null,
+     "CI95": [
+      null,
+      null
+     ]
+    }
+   }
+  }
+ },
+ "signals": {},
+ "Cprime_vs_C": {
+  "auc_adam": 0.1682334508421465,
+  "auc_sgd": 0.09635722679200939,
+  "diff_CI95": [
+   0.0251,
+   0.1213
+  ],
+  "rule": "路径错配成立：AUC(C') >= AUC(C)+0.1 且 CI 不跨 0",
+  "verdict": false
+ },
+ "dL_distribution": {
+  "dL_adam": {
+   "min": -0.249979,
+   "max": 0.110349,
+   "mean": -0.04972265555555555
+  },
+  "dL_sgd": {
+   "min": -0.042131,
+   "max": 0.003473,
+   "mean": -0.013107872222222223
+  }
+ }
+}
