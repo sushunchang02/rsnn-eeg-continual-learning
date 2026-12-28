@@ -76,3 +76,70 @@ def apply_masked_step(model, optimizer, P, clip_norm=None):
     if clip_norm:
         torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
     optimizer.step()
+
+
+def apply_masked_step_post(model, optimizer, P, clip_norm=None,
+                           collect_stats=False):
+    """Post-preconditioning gating (revision E3; does NOT alter eq. 57 path).
+
+    Instead of gating the raw gradient, the gate P acts on AdamW's
+    preconditioned update direction::
+
+        u_t   = m_hat_t / (sqrt(v_hat_t) + eps)
+        theta <- theta - eta * wd * theta - eta * P (*) u_t
+
+    AdamW state (exp_avg, exp_avg_sq, step) is updated from the raw
+    (optionally clipped) gradients exactly as ``torch.optim.AdamW`` would
+    (same bias corrections; decoupled weight decay is applied ungated, as it
+    is not part of the preconditioned direction), and parameters are written
+    back manually. State tensors use torch's own layout/keys, so the
+    optimizer object stays internally consistent. ``P`` is keyed by
+    parameter name (same dict as :func:`apply_masked_step`).
+
+    With ``collect_stats=True`` returns ``{"norm_ratio", "cosine"}``: the
+    gated/ungated norm ratio ||P (*) u|| / ||u|| and cosine similarity of
+    the flattened preconditioned update — the Table S3 displacement
+    statistics.
+    """
+    import math
+
+    if clip_norm:
+        torch.nn.utils.clip_grad_norm_(model.parameters(), clip_norm)
+    name_of = {p: n for n, p in model.named_parameters()}
+    u_cat, pu_cat = [], []
+    with torch.no_grad():
+        for group in optimizer.param_groups:
+            lr = float(group["lr"])
+            wd = float(group["weight_decay"])
+            beta1, beta2 = (float(b) for b in group["betas"])
+            eps = float(group["eps"])
+            for p in group["params"]:
+                if p.grad is None:
+                    continue
+                grad = p.grad
+                state = optimizer.state[p]
+                if len(state) == 0:
+                    state["step"] = torch.zeros((), dtype=torch.float32)
+                    state["exp_avg"] = torch.zeros_like(p)
+                    state["exp_avg_sq"] = torch.zeros_like(p)
+                exp_avg, exp_avg_sq = state["exp_avg"], state["exp_avg_sq"]
+                state["step"] += 1
+                t = state["step"].item()
+                exp_avg.mul_(beta1).add_(grad, alpha=1 - beta1)
+                exp_avg_sq.mul_(beta2).addcmul_(grad, grad, value=1 - beta2)
+                denom = (exp_avg_sq.sqrt() / math.sqrt(1 - beta2 ** t)).add_(eps)
+                u = exp_avg / (1 - beta1 ** t) / denom          # preconditioned
+                gate = P[name_of[p]].to(u.device) if P is not None else 1.0
+                p.mul_(1 - lr * wd)                              # decoupled decay
+                p.add_(u * gate, alpha=-lr)
+                if collect_stats:
+                    u_cat.append(u.reshape(-1))
+                    pu_cat.append((u * gate).reshape(-1) if P is not None
+                                  else u.reshape(-1))
+    if collect_stats:
+        u_flat = torch.cat(u_cat)
+        pu_flat = torch.cat(pu_cat)
+        nu, npu = u_flat.norm(), pu_flat.norm()
+        cos = float((u_flat * pu_flat).sum() / (nu * npu + 1e-12))
+        return {"norm_ratio": float(npu / (nu + 1e-12)), "cosine": cos}
+    return None
